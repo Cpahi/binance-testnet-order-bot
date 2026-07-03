@@ -100,7 +100,12 @@ class BinanceFuturesClient:
             log.error("API error | HTTP %s | code=%s | %s", resp.status_code, code, msg)
             raise BinanceAPIError(resp.status_code, code, msg)
 
-        log.info("Response %s %s | %s", method, path, data)
+        # Cap logged bodies: exchangeInfo alone is ~3 MB per call and would make
+        # the log unreadable. Order responses are small and always fit intact.
+        body = str(data)
+        if len(body) > 2000:
+            body = f"{body[:2000]}... [truncated, {len(body)} chars total]"
+        log.info("Response %s %s | %s", method, path, body)
         return data
 
     # ------------------------------------------------------------------ #
