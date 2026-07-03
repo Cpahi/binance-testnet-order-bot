@@ -1,0 +1,11 @@
+# secrets
+.env
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# NOTE: logs/ is intentionally NOT ignored - the assignment requires the log
+# files showing a MARKET and a LIMIT order as part of the submission.
